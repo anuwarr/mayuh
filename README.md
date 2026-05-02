@@ -14,6 +14,36 @@ Your site will be available at:
 - **Project site:** `https://<username>.github.io/<repository>/`
 - **User/org site:** name the repo `<username>.github.io` (or `<org>.github.io`) for `https://<username>.github.io/`
 
+### Custom domain (`mayuh.net`)
+
+This repo includes a [`CNAME`](CNAME) file so GitHub Pages can serve the site at **https://mayuh.net/** after DNS is configured.
+
+1. On GitHub: **Settings → Pages → Custom domain**, enter **`mayuh.net`**, click **Save**. (If it already matches the `CNAME` file after you push, you’re set.)
+2. At your domain registrar (where `mayuh.net` was bought), add DNS records:
+
+**Apex (`mayuh.net` → GitHub Pages)** — create **four** `A` records for `@` (or the bare domain):
+
+| Type | Name / Host | Value |
+|------|----------------|--------|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+Optional IPv6: four `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` ([GitHub Pages DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)).
+
+**Recommended:** add **`www`** so GitHub can redirect cleanly:
+
+| Type | Name / Host | Value |
+|------|----------------|--------|
+| CNAME | `www` | `anuwarr.github.io` |
+
+Use your real GitHub username in place of `anuwarr` if it differs. Do **not** put the repository name in the CNAME target.
+
+3. Wait for DNS (often minutes, up to 24 hours). In **Pages**, enable **Enforce HTTPS** when GitHub offers it.
+
+Official reference: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
 ### Using the `/docs` folder instead
 
 Move `index.html`, `styles.css`, `script.js`, and any assets into a `docs/` folder in the repo. In **Pages**, select branch **`main`** and folder **`/docs`**.
